@@ -1,10 +1,19 @@
 import { useSearchParams } from 'react-router-dom'
+import JobResults from '../components/JobResults.jsx'
+import StatusMessage from '../components/StatusMessage.jsx'
 
 function CompanyPage() {
   const [searchParams] = useSearchParams()
   const companyName = searchParams.get('name')
 
-  return <h1 className="text-center text-3xl font-bold">Offerte di {companyName}</h1>
+  if (!companyName) return <StatusMessage>Nessuna azienda selezionata</StatusMessage>
+
+  return (
+    <>
+      <h1 className="mb-6 text-center text-3xl font-bold">Offerte di {companyName}</h1>
+      <JobResults paramName="company" paramValues={[companyName]} emptyMessage="Nessuna offerta per questa azienda" />
+    </>
+  )
 }
 
 export default CompanyPage
