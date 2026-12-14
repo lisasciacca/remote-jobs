@@ -1,1 +1,14 @@
 @import "tailwindcss";
+
+@theme {
+  --color-page: oklch(0.2 0.02 250);
+  --color-surface: oklch(0.26 0.025 250);
+  --color-content: oklch(0.95 0.01 250);
+  --color-muted: oklch(0.75 0.02 250);
+  --color-accent: oklch(0.8 0.16 160);
+  --color-line: oklch(0.36 0.025 250);
+}
+
+body {
+  @apply bg-page font-mono text-content;
+}
