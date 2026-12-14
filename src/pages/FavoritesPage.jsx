@@ -7,7 +7,7 @@ function FavoritesPage() {
 
   return (
     <>
-      <h1 className="mb-6 text-center text-3xl font-bold">Preferiti</h1>
+      <h1 className="mb-6 text-center text-2xl font-bold break-words sm:text-3xl">Preferiti</h1>
       {favoriteCompanies.length === 0 ? (
         <StatusMessage>Non hai ancora aziende preferite</StatusMessage>
       ) : (

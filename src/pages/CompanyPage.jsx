@@ -10,7 +10,7 @@ function CompanyPage() {
 
   return (
     <>
-      <h1 className="mb-6 text-center text-3xl font-bold">Offerte di {companyName}</h1>
+      <h1 className="mb-6 text-center text-2xl font-bold break-words sm:text-3xl">Offerte di {companyName}</h1>
       <JobResults paramName="company" paramValues={[companyName]} emptyMessage="Nessuna offerta per questa azienda" />
     </>
   )

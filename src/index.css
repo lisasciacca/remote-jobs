@@ -13,3 +13,12 @@
 body {
   @apply bg-page font-mono text-content;
 }
+
+:root {
+  color-scheme: dark;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}

@@ -8,7 +8,7 @@ function HomePage() {
 
   return (
     <>
-      <h1 className="text-center text-3xl font-bold">Cerca un lavoro da remoto</h1>
+      <h1 className="text-center text-2xl font-bold break-words sm:text-3xl">Cerca un lavoro da remoto</h1>
       <SearchBar />
       {searchText && (
         <JobResults paramName="search" paramValues={[searchText]} emptyMessage={`Nessun risultato per "${searchText}"`} />
