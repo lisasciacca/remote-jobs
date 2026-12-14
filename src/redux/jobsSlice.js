@@ -12,18 +12,27 @@ export const fetchJobs = createAsyncThunk('jobs/fetchJobs', async (searchText) =
 
 const jobsSlice = createSlice({
   name: 'jobs',
-  initialState: { list: [], currentRequestId: null },
+  initialState: { list: [], status: 'idle', errorMessage: '', requestKey: null, currentRequestId: null },
   reducers: {},
   extraReducers: (builder) => {
     builder
       .addCase(fetchJobs.pending, (state, action) => {
         state.list = []
+        state.status = 'loading'
+        state.errorMessage = ''
+        state.requestKey = action.meta.arg
         state.currentRequestId = action.meta.requestId
       })
       .addCase(fetchJobs.fulfilled, (state, action) => {
         // ignora le risposte di ricerche precedenti arrivate in ritardo
         if (action.meta.requestId !== state.currentRequestId) return
+        state.status = 'succeeded'
         state.list = action.payload
+      })
+      .addCase(fetchJobs.rejected, (state, action) => {
+        if (action.meta.requestId !== state.currentRequestId) return
+        state.status = 'failed'
+        state.errorMessage = action.error.message
       })
   },
 })
